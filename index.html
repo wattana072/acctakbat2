@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บัญชีตักบาตรพระหมื่นรูป</title>
+
+  <!-- Favicon 'AC' สีส้มพาสเทล -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFAC7D'/%3E%3Cstop offset='100%25' stop-color='%23FF7F50'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia, serif' font-weight='700' font-size='28' letter-spacing='1'%3EAC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Taviraj & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Taviraj:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================================
+       [1] ซ่อนป้าย Netlify Badge (CSS เฉพาะเจาะจงตามที่กำหนด)
+       ======================================================================== */
+    #nl-badge-frame,
+    iframe[id*="nl-badge"],
+    iframe[title*="Netlify" i],
+    [data-netlify-badge] {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      max-width: 0 !important;
+      max-height: 0 !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      position: absolute !important;
+      overflow: hidden !important;
+      border: 0 !important;
+    }
+
+    /* ========================================================================
+       [2] DESIGN TOKENS - Gen Z Pastel Orange Theme
+       ======================================================================== */
+    :root {
+      --bg-cream: #FFF8F2;
+      --bg-peach-soft: #FFEAD9;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --surface-hover: #FFF4EC;
+
+      --primary: #FF8B5A;
+      --primary-hover: #FF733B;
+      --primary-soft: #FFE4D4;
+      --primary-glow: rgba(255, 139, 90, 0.28);
+
+      --income: #22A97A;
+      --income-bg: #E6F8F1;
+      --expense: #F0625D;
+      --expense-bg: #FFECEB;
+
+      --text-main: #2F241F;
+      --text-muted: #7C6A61;
+      --border-soft: rgba(255, 139, 90, 0.22);
+      --shadow-soft: 0 12px 32px -8px rgba(214, 118, 70, 0.14);
+      --shadow-card: 0 6px 20px -6px rgba(177, 94, 52, 0.1);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+
+      --font-display: 'Taviraj', serif;
+      --font-body: 'Sarabun', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 10% 10%, #FFE0C8 0%, transparent 42%),
+        radial-gradient(circle at 90% 15%, #FFD4B8 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, #FFE9D6 0%, transparent 48%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* ========================================================================
+       [3] LAYOUT & HEADER
+       ======================================================================== */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 16px 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFAC7D 0%, #FF7847 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 18px -4px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: #B44D22;
+      border: 1px solid rgba(255, 139, 90, 0.3);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--income);
+    }
+
+    .status-dot.demo {
+      background: #F59E0B;
+    }
+
+    /* ========================================================================
+       [4] NAVIGATION TABS (Gen Z Pill Tabs)
+       ======================================================================== */
+    .nav-tabs {
+      display: inline-flex;
+      gap: 8px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      padding: 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: var(--surface-hover);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FF9B6A 0%, #FF7B47 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px var(--primary-glow);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================================================
+       [5] GLASS CARDS, BUTTONS, INPUTS & TABLES
+       ======================================================================== */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FF9B6A 0%, #FF7844 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px -4px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -4px var(--primary-glow);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: #B64F24;
+    }
+
+    .btn-soft:hover {
+      background: #FFD6BE;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .btn-danger-soft {
+      background: var(--expense-bg);
+      color: var(--expense);
+    }
+
+    .btn-danger-soft:hover {
+      background: #FFD7D5;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .input-control, select.input-control, textarea.input-control {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(255, 139, 90, 0.28);
+      background: #FFFFFF;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.16);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+
+    table.compact-table {
+      min-width: 480px;
+    }
+
+    thead th {
+      background: linear-gradient(180deg, #FFF1E6 0%, #FFE6D3 100%);
+      color: #6B341B;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1.5px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid #FFF0E6;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #FFF9F5;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-income {
+      background: var(--income-bg);
+      color: var(--income);
+    }
+
+    .badge-expense {
+      background: var(--expense-bg);
+      color: var(--expense);
+    }
+
+    .table-footer-action {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       [6] TAB จัดการข้อมูล (2-COLUMN GRID) & TAB สรุปบัญชี (KPI CARDS)
+       ======================================================================== */
+    .manage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .kpi-value.income { color: var(--income); }
+    .kpi-value.expense { color: var(--expense); }
+    .kpi-value.balance { color: #D85A28; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .progress-item {
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #FFF0E5;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
+    .progress-fill.income { background: linear-gradient(90deg, #4FD1A5, #22A97A); }
+    .progress-fill.expense { background: linear-gradient(90deg, #FF9B6A, #F0625D); }
+    .progress-fill.neutral { background: linear-gradient(90deg, #FFB88C, #FF7B47); }
+
+    /* ========================================================================
+       [7] MODALS & LOADING MODAL (Pop-up กำลังประมวลผล)
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 36, 31, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 48px -12px rgba(90, 42, 18, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #FFF0E6;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #FFF2EA;
+      color: #8A4A2B;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover {
+      background: #FFE0CC;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .type-option {
+      position: relative;
+    }
+
+    .type-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .type-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(255, 139, 90, 0.25);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #FFFDFB;
+    }
+
+    .type-option input[value="รับ"]:checked + label {
+      background: var(--income-bg);
+      border-color: var(--income);
+      color: var(--income);
+    }
+
+    .type-option input[value="จ่าย"]:checked + label {
+      background: var(--expense-bg);
+      border-color: var(--expense);
+      color: var(--expense);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #FFF0E6;
+    }
+
+    /* Pop-up กำลังประมวลผล (Loading Modal) */
+    .loading-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 36, 31, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .loading-backdrop.open {
+      display: flex;
+    }
+
+    .loading-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 28px 36px;
+      text-align: center;
+      box-shadow: 0 24px 48px -12px rgba(140, 62, 24, 0.28);
+      max-width: 340px;
+      width: 100%;
+    }
+
+    .spinner-pastel {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 4px solid #FFE4D4;
+      border-top-color: #FF7B47;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .loading-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 2500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: #2F241F;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .toast.success { background: #1E8E64; }
+    .toast.error { background: #D94844; }
+
+    .file-preview-box {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #FFF6F0;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--primary);
+      font-size: 0.85rem;
+    }
+
+    .file-preview-box.show {
+      display: flex;
+    }
+
+    .file-preview-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .manage-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        padding: 14px 16px;
+      }
+      .brand-text h1 {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">AC</div>
+        <div class="brand-text">
+          <h1>บัญชีตักบาตรพระหมื่นรูป</h1>
+          <p>ระบบทะเบียนรับ-จ่ายงานบุญ · โปร่งใส ตรวจสอบง่าย</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="connectionBadge">
+          <span class="status-dot" id="connectionDot"></span>
+          <span id="connectionText">กำลังตรวจสอบ...</span>
+        </span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openApiModal()">ตั้งค่า API</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="loadAllData()">รีเฟรช</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+        <span>🏠</span> Home
+      </button>
+      <button class="tab-btn" data-tab="manage" onclick="switchTab('manage')">
+        <span>🗂️</span> จัดการข้อมูล
+      </button>
+      <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">
+        <span>📊</span> สรุปบัญชี
+      </button>
+    </nav>
+
+    <!-- ====================================================================
+         TAB 1: HOME (รายการบัญชี)
+         ==================================================================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📒 รายการบัญชีตักบาตรพระหมื่นรูป</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-income" id="homeIncomeBadge">รายรับ: 0 ฿</span>
+            <span class="badge badge-expense" id="homeExpenseBadge">รายจ่าย: 0 ฿</span>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <input type="text" id="filterSearch" class="input-control" placeholder="🔍 ค้นหารายการ / ผู้จ่าย / หมวด..." oninput="renderAccountTable()" />
+          <select id="filterType" class="input-control" onchange="renderAccountTable()">
+            <option value="">ทุกประเภท (รับ / จ่าย)</option>
+            <option value="รับ">เฉพาะรายรับ</option>
+            <option value="จ่าย">เฉพาะรายจ่าย</option>
+          </select>
+          <select id="filterCategory" class="input-control" onchange="renderAccountTable()">
+            <option value="">ทุกหมวด</option>
+          </select>
+          <input type="month" id="filterMonth" class="input-control" onchange="renderAccountTable()" title="กรองตามเดือน" />
+        </div>
+
+        <!-- Account Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่</th>
+                <th>รับ/จ่าย</th>
+                <th>ผู้จ่าย</th>
+                <th>หมวด</th>
+                <th>รายการ</th>
+                <th class="text-right">หน่วยละ</th>
+                <th class="text-right">จำนวน</th>
+                <th class="text-right">รวมเป็นเงิน</th>
+                <th class="text-center">หลักฐาน</th>
+                <th class="text-center">แก้ไขรายการ</th>
+              </tr>
+            </thead>
+            <tbody id="accountTableBody">
+              <tr>
+                <td colspan="10" class="empty-state">กำลังโหลดข้อมูล...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ท้ายตาราง: ปุ่มเพิ่มรายการ -->
+        <div class="table-footer-action">
+          <button type="button" class="btn btn-primary" onclick="openAccountModal()">
+            <span>＋</span> เพิ่มรายการ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: จัดการข้อมูล (หมวด รับ/จ่าย และ ผู้จ่าย)
+         ==================================================================== -->
+    <section id="tab-manage" class="tab-panel">
+      <div class="manage-grid">
+        <!-- จัดการหมวด -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🏷️ จัดการหมวด (รับ / จ่าย)</h2>
+            <select id="manageCatTypeFilter" class="input-control" style="width:auto; min-width:140px;" onchange="renderCategoryTable()">
+              <option value="">ทั้งหมด (รับ/จ่าย)</option>
+              <option value="รับ">หมวดรายรับ</option>
+              <option value="จ่าย">หมวดรายจ่าย</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th style="width:64px;">#</th>
+                  <th style="width:96px;">รับ / จ่าย</th>
+                  <th>ชื่อหมวด</th>
+                  <th class="text-center" style="width:130px;">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="categoryTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- ท้ายตาราง: ปุ่มเพิ่มหมวด -->
+          <div class="table-footer-action">
+            <button type="button" class="btn btn-primary" onclick="openCategoryModal()">
+              <span>＋</span> เพิ่มหมวด
+            </button>
+          </div>
+        </div>
+
+        <!-- จัดการผู้จ่าย -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">👤 จัดการผู้จ่าย</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th style="width:64px;">#</th>
+                  <th>ชื่อผู้จ่าย / ผู้รับผิดชอบ</th>
+                  <th class="text-center" style="width:130px;">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="payerTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- ท้ายตาราง: ปุ่มเพิ่มผู้จ่าย -->
+          <div class="table-footer-action">
+            <button type="button" class="btn btn-primary" onclick="openPayerModal()">
+              <span>＋</span> เพิ่มผู้จ่าย
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: สรุปบัญชี
+         ==================================================================== -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="card" style="padding:16px 22px;">
+        <div class="card-header" style="margin-bottom:0;">
+          <h2 class="card-title">📊 สรุปบัญชีรายรับ - รายจ่าย</h2>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <label style="font-size:0.88rem; font-weight:600; color:var(--text-muted);">ช่วงเดือน:</label>
+            <input type="month" id="summaryMonth" class="input-control" style="width:auto;" onchange="renderSummary()" />
+            <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('summaryMonth').value=''; renderSummary();">ทั้งหมด</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">💚 รวมรายรับทั้งหมด</div>
+          <div class="kpi-value income" id="sumTotalIncome">0.00 ฿</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🧡 รวมรายจ่ายทั้งหมด</div>
+          <div class="kpi-value expense" id="sumTotalExpense">0.00 ฿</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">✨ ยอดคงเหลือสุทธิ</div>
+          <div class="kpi-value balance" id="sumNetBalance">0.00 ฿</div>
+        </div>
+      </div>
+
+      <!-- Breakdown Charts -->
+      <div class="summary-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📥 สรุปรายรับตามหมวด</h3>
+          </div>
+          <div id="summaryIncomeByCat"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📤 สรุปรายจ่ายตามหมวด</h3>
+          </div>
+          <div id="summaryExpenseByCat"></div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <h3 class="card-title">👥 สรุปยอดตามผู้จ่าย</h3>
+          </div>
+          <div id="summaryByPayer"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: เพิ่ม / แก้ไขรายการบัญชีใหม่
+       ==================================================================== -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">เพิ่มรายการบัญชีใหม่</h3>
+        <button type="button" class="close-btn" onclick="closeModal('accountModal')">✕</button>
+      </div>
+
+      <form id="accountForm" onsubmit="submitAccountForm(event)">
+        <input type="hidden" id="accId" />
+        <input type="hidden" id="accExistingEvidenceUrl" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">วันที่</label>
+            <input type="date" id="accDate" class="input-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ประเภท (รับ / จ่าย)</label>
+            <div class="type-toggle">
+              <div class="type-option">
+                <input type="radio" name="accType" id="accTypeIn" value="รับ" onchange="refreshAccountCategoryDropdown()" />
+                <label for="accTypeIn">💚 รับ</label>
+              </div>
+              <div class="type-option">
+                <input type="radio" name="accType" id="accTypeOut" value="จ่าย" checked onchange="refreshAccountCategoryDropdown()" />
+                <label for="accTypeOut">🧡 จ่าย</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ผู้จ่าย</label>
+            <select id="accPayer" class="input-control" required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">หมวด</label>
+            <select id="accCategory" class="input-control" required></select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">รายการ</label>
+            <input type="text" id="accItem" class="input-control" placeholder="ระบุรายละเอียดรายการ เช่น ข้าวสารอาหารแห้ง 50 ชุด" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">หน่วยละ (บาท)</label>
+            <input type="number" step="0.01" min="0" id="accUnitPrice" class="input-control" placeholder="0.00" oninput="calcTotalAmount()" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">จำนวน</label>
+            <input type="number" step="0.01" min="0" id="accQuantity" class="input-control" value="1" oninput="calcTotalAmount()" required />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">รวมเป็นเงิน (บาท)</label>
+            <input type="number" step="0.01" min="0" id="accTotal" class="input-control" style="font-weight:700; color:#D85A28;" required />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">หลักฐาน (สลิป / ใบเสร็จ - อัปโหลดลง Google Drive)</label>
+            <input type="file" id="accEvidenceFile" class="input-control" accept="image/*,.pdf" onchange="handleFilePreview(event)" />
+            <div class="file-preview-box" id="filePreviewBox">
+              <img id="filePreviewImg" class="file-preview-thumb" src="" alt="Preview" style="display:none;" />
+              <span id="filePreviewName"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('accountModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกรายการ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: เพิ่ม / แก้ไขหมวด
+       ==================================================================== -->
+  <div class="modal-backdrop" id="categoryModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle">เพิ่มหมวดใหม่</h3>
+        <button type="button" class="close-btn" onclick="closeModal('categoryModal')">✕</button>
+      </div>
+
+      <form onsubmit="submitCategoryForm(event)">
+        <input type="hidden" id="catId" />
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-group">
+            <label class="form-label">ประเภทหมวด</label>
+            <div class="type-toggle">
+              <div class="type-option">
+                <input type="radio" name="catType" id="catTypeIn" value="รับ" />
+                <label for="catTypeIn">💚 รับ</label>
+              </div>
+              <div class="type-option">
+                <input type="radio" name="catType" id="catTypeOut" value="จ่าย" checked />
+                <label for="catTypeOut">🧡 จ่าย</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ชื่อหมวด</label>
+            <input type="text" id="catName" class="input-control" placeholder="เช่น ค่าภัตตาหาร / เงินทำบุญเจ้าภาพ" required />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('categoryModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกหมวด</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: เพิ่ม / แก้ไขผู้จ่าย
+       ==================================================================== -->
+  <div class="modal-backdrop" id="payerModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="payerModalTitle">เพิ่มผู้จ่ายใหม่</h3>
+        <button type="button" class="close-btn" onclick="closeModal('payerModal')">✕</button>
+      </div>
+
+      <form onsubmit="submitPayerForm(event)">
+        <input type="hidden" id="payerId" />
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-group">
+            <label class="form-label">ชื่อผู้จ่าย / ผู้รับผิดชอบ</label>
+            <input type="text" id="payerName" class="input-control" placeholder="ระบุชื่อผู้จ่ายหรือหน่วยงาน" required />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('payerModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกผู้จ่าย</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: ตั้งค่า GAS API URL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-header">
+        <h3>⚙️ ตั้งค่าการเชื่อมต่อ Google Apps Script</h3>
+        <button type="button" class="close-btn" onclick="closeModal('apiModal')">✕</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label">Google Apps Script Web App URL</label>
+        <input type="url" id="apiUrlInput" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="color:var(--text-muted);">
+          สามารถวาง URL ที่ Deploy จาก Code.gs ได้ที่นี่ หรือแก้ไขในตัวแปร <code>APP_CONFIG.API_URL</code> ในไฟล์ index.html โดยตรง
+        </small>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="triggerRemoteSetup()">🛠️ สั่งสร้าง/ตรวจสอบ Sheet อัตโนมัติ</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="clearCustomApiUrl()">รีเซ็ตเป็นค่าเริ่มต้น</button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('apiModal')">ปิด</button>
+        <button type="button" class="btn btn-primary" onclick="saveApiUrl()">บันทึกและเชื่อมต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       POP-UP กำลังประมวลผล (LOADING MODAL)
+       ==================================================================== -->
+  <div class="loading-backdrop" id="loadingModal" aria-live="polite" aria-busy="true">
+    <div class="loading-card">
+      <div class="spinner-pastel"></div>
+      <div class="loading-title">กำลังประมวลผล...</div>
+      <div class="loading-sub" id="loadingMessage">กรุณารอสักครู่</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ======================================================================
+       [1] ตรวจจับและลบ DOM element ของป้าย Netlify ทันที (MutationObserver)
+       ====================================================================== */
+    (function initNetlifyBadgeRemover() {
+      const BADGE_SELECTORS = '#nl-badge-frame, iframe[id*="nl-badge"], iframe[title*="Netlify" i], [data-netlify-badge]';
+
+      const removeMatched = (root) => {
+        if (!root || !root.querySelectorAll) return;
+        root.querySelectorAll(BADGE_SELECTORS).forEach((el) => el.remove());
+      };
+
+      removeMatched(document);
+
+      const observer = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          for (const node of mutation.addedNodes) {
+            if (node.nodeType !== Node.ELEMENT_NODE) continue;
+            if (node.matches && node.matches(BADGE_SELECTORS)) {
+              node.remove();
+            } else {
+              removeMatched(node);
+            }
+          }
+        }
+      });
+
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+      });
+    })();
+
+    /* ======================================================================
+       [2] ชุดตัวแปรตั้งค่าหลัก (CONFIGURATION SET) - แก้ไขได้สะดวกในจุดเดียว
+       ====================================================================== */
+    const APP_CONFIG = {
+      APP_NAME: "บัญชีตักบาตรพระหมื่นรูป",
+      // วาง URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้:
+      API_URL: "YOUR_GAS_WEB_APP_URL_HERE",
+      CURRENCY: "฿",
+      LOCAL_STORAGE_API_KEY: "takbat_gas_api_url",
+      LOCAL_STORAGE_DEMO_KEY: "takbat_demo_data_v1"
+    };
+
+    // State หลักของแอป
+    let appState = {
+      accounts: [],
+      categories: [],
+      payers: []
+    };
+
+    let selectedFileBase64 = null;
+
+    /* ======================================================================
+       [3] API HELPERS & LOADING MODAL
+       ====================================================================== */
+    function getApiUrl() {
+      const saved = localStorage.getItem(APP_CONFIG.LOCAL_STORAGE_API_KEY);
+      if (saved && saved.startsWith("http")) return saved;
+      if (APP_CONFIG.API_URL && APP_CONFIG.API_URL.startsWith("http")) return APP_CONFIG.API_URL;
+      return "";
+    }
+
+    function isDemoMode() {
+      return !getApiUrl();
+    }
+
+    function showLoading(message = "กรุณารอสักครู่...") {
+      document.getElementById("loadingMessage").textContent = message;
+      document.getElementById("loadingModal").classList.add("open");
+    }
+
+    function hideLoading() {
+      document.getElementById("loadingModal").classList.remove("open");
+    }
+
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function updateConnectionBadge() {
+      const dot = document.getElementById("connectionDot");
+      const txt = document.getElementById("connectionText");
+      if (isDemoMode()) {
+        dot.classList.add("demo");
+        txt.textContent = "โหมดทดลอง (Local)";
+      } else {
+        dot.classList.remove("demo");
+        txt.textContent = "เชื่อมต่อ GAS แล้ว";
+      }
+    }
+
+    async function apiGet(action) {
+      const url = getApiUrl();
+      if (!url) return demoHandler("getAll");
+      const res = await fetch(`${url}?action=${encodeURIComponent(action)}`);
+      const json = await res.json();
+      if (json.status !== "success") throw new Error(json.message || "เกิดข้อผิดพลาดจาก API");
+      return json.data;
+    }
+
+    async function apiPost(action, payloadObj) {
+      const url = getApiUrl();
+      if (!url) return demoHandler(action, payloadObj);
+      // ใช้ text/plain เพื่อหลีกเลี่ยง CORS preflight ของ GAS
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, ...payloadObj })
+      });
+      const json = await res.json();
+      if (json.status !== "success") throw new Error(json.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล");
+      return json.data;
+    }
+
+    /* ======================================================================
+       [4] DEMO MODE FALLBACK (เมื่อยังไม่ใส่ GAS URL)
+       ====================================================================== */
+    function loadDemoStore() {
+      const raw = localStorage.getItem(APP_CONFIG.LOCAL_STORAGE_DEMO_KEY);
+      if (raw) return JSON.parse(raw);
+      const today = new Date().toISOString().slice(0, 10);
+      const initial = {
+        categories: [
+          { id: "CAT-01", type: "รับ", name: "เงินทำบุญเจ้าภาพ" },
+          { id: "CAT-02", type: "รับ", name: "เงินบริจาคทั่วไป" },
+          { id: "CAT-03", type: "จ่าย", name: "ค่าภัตตาหารและอาหารแห้ง" },
+          { id: "CAT-04", type: "จ่าย", name: "ค่าดอกไม้ ธูปเทียน สังฆทาน" },
+          { id: "CAT-05", type: "จ่าย", name: "ค่าเต็นท์ โต๊ะ เก้าอี้ และสถานที่" }
+        ],
+        payers: [
+          { id: "PAY-01", name: "คณะกรรมการจัดงาน" },
+          { id: "PAY-02", name: "ฝ่ายการเงินกลาง" },
+          { id: "PAY-03", name: "ผู้มีจิตศรัทธา / เจ้าภาพ" }
+        ],
+        accounts: [
+          {
+            id: "ACC-DEMO1",
+            date: today,
+            type: "รับ",
+            payer: "ผู้มีจิตศรัทธา / เจ้าภาพ",
+            category: "เงินทำบุญเจ้าภาพ",
+            item: "เจ้าภาพชุดตักบาตรหลัก",
+            unit_price: 5000,
+            quantity: 3,
+            total_amount: 15000,
+            evidence_url: ""
+          },
+          {
+            id: "ACC-DEMO2",
+            date: today,
+            type: "จ่าย",
+            payer: "คณะกรรมการจัดงาน",
+            category: "ค่าภัตตาหารและอาหารแห้ง",
+            item: "ข้าวสารและน้ำดื่มแพ็ค",
+            unit_price: 120,
+            quantity: 30,
+            total_amount: 3600,
+            evidence_url: ""
+          }
+        ]
+      };
+      localStorage.setItem(APP_CONFIG.LOCAL_STORAGE_DEMO_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    function saveDemoStore(store) {
+      localStorage.setItem(APP_CONFIG.LOCAL_STORAGE_DEMO_KEY, JSON.stringify(store));
+    }
+
+    function demoHandler(action, payload = {}) {
+      const store = loadDemoStore();
+      const uid = () => Math.random().toString(36).substring(2, 8).toUpperCase();
+
+      if (action === "getAll") return store;
+      if (action === "addAccount") {
+        const d = payload.data;
+        store.accounts.unshift({
+          id: "ACC-" + uid(),
+          date: d.date,
+          type: d.type,
+          payer: d.payer,
+          category: d.category,
+          item: d.item,
+          unit_price: Number(d.unit_price),
+          quantity: Number(d.quantity),
+          total_amount: Number(d.total_amount),
+          evidence_url: d.evidence_file ? "#" : (d.evidence_url || "")
+        });
+      } else if (action === "updateAccount") {
+        const d = payload.data;
+        const idx = store.accounts.findIndex(x => x.id === d.id);
+        if (idx > -1) {
+          store.accounts[idx] = {
+            ...store.accounts[idx],
+            date: d.date,
+            type: d.type,
+            payer: d.payer,
+            category: d.category,
+            item: d.item,
+            unit_price: Number(d.unit_price),
+            quantity: Number(d.quantity),
+            total_amount: Number(d.total_amount)
+          };
+        }
+      } else if (action === "deleteAccount") {
+        store.accounts = store.accounts.filter(x => x.id !== payload.id);
+      } else if (action === "addCategory") {
+        store.categories.push({ id: "CAT-" + uid(), ...payload.data });
+      } else if (action === "updateCategory") {
+        const idx = store.categories.findIndex(x => x.id === payload.data.id);
+        if (idx > -1) store.categories[idx] = { ...store.categories[idx], ...payload.data };
+      } else if (action === "deleteCategory") {
+        store.categories = store.categories.filter(x => x.id !== payload.id);
+      } else if (action === "addPayer") {
+        store.payers.push({ id: "PAY-" + uid(), ...payload.data });
+      } else if (action === "updatePayer") {
+        const idx = store.payers.findIndex(x => x.id === payload.data.id);
+        if (idx > -1) store.payers[idx] = { ...store.payers[idx], ...payload.data };
+      } else if (action === "deletePayer") {
+        store.payers = store.payers.filter(x => x.id !== payload.id);
+      }
+
+      saveDemoStore(store);
+      return { ok: true };
+    }
+
+    /* ======================================================================
+       [5] DATA LOADING & NAVIGATION
+       ====================================================================== */
+    async function loadAllData() {
+      updateConnectionBadge();
+      showLoading("กำลังโหลดข้อมูลบัญชี...");
+      try {
+        const data = await apiGet("getAll");
+        appState.accounts = data.accounts || [];
+        appState.categories = data.categories || [];
+        appState.payers = data.payers || [];
+
+        populateFilterCategory();
+        renderAccountTable();
+        renderCategoryTable();
+        renderPayerTable();
+        renderSummary();
+      } catch (err) {
+        showToast("โหลดข้อมูลไม่สำเร็จ: " + err.message, "error");
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+      if (tabName === "summary") renderSummary();
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString("th-TH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ======================================================================
+       [6] TAB HOME: ACCOUNT TABLE & MODAL
+       ====================================================================== */
+    function populateFilterCategory() {
+      const sel = document.getElementById("filterCategory");
+      const current = sel.value;
+      const uniqueNames = [...new Set(appState.categories.map(c => c.name))];
+      sel.innerHTML = `<option value="">ทุกหมวด</option>` +
+        uniqueNames.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+      sel.value = current;
+    }
+
+    function renderAccountTable() {
+      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+      const fType = document.getElementById("filterType").value;
+      const fCat = document.getElementById("filterCategory").value;
+      const fMonth = document.getElementById("filterMonth").value;
+
+      const filtered = appState.accounts.filter(row => {
+        if (fType && row.type !== fType) return false;
+        if (fCat && row.category !== fCat) return false;
+        if (fMonth && !(row.date || "").startsWith(fMonth)) return false;
+        if (q) {
+          const hay = `${row.date} ${row.type} ${row.payer} ${row.category} ${row.item}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      let sumIn = 0;
+      let sumOut = 0;
+      filtered.forEach(r => {
+        if (r.type === "รับ") sumIn += Number(r.total_amount || 0);
+        else sumOut += Number(r.total_amount || 0);
+      });
+
+      document.getElementById("homeIncomeBadge").textContent = `รายรับ: ${formatMoney(sumIn)} ฿`;
+      document.getElementById("homeExpenseBadge").textContent = `รายจ่าย: ${formatMoney(sumOut)} ฿`;
+
+      const tbody = document.getElementById("accountTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-state">ไม่พบรายการบัญชีที่ตรงกับเงื่อนไข</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => {
+        const isIncome = row.type === "รับ";
+        const badgeClass = isIncome ? "badge-income" : "badge-expense";
+        const evidenceHtml = (row.evidence_url && row.evidence_url !== "#")
+          ? `<a href="${escapeHtml(row.evidence_url)}" target="_blank" rel="noopener" class="btn btn-soft btn-sm">ดูหลักฐาน</a>`
+          : (row.evidence_url === "#" ? `<span class="badge" style="background:#FFF2EA;color:#B44D22;">แนบแล้ว (Demo)</span>` : `<span style="color:#B9A9A0;">-</span>`);
+
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${escapeHtml(row.date)}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(row.type)}</span></td>
+            <td>${escapeHtml(row.payer)}</td>
+            <td>${escapeHtml(row.category)}</td>
+            <td><strong>${escapeHtml(row.item)}</strong></td>
+            <td class="text-right">${formatMoney(row.unit_price)}</td>
+            <td class="text-right">${Number(row.quantity || 0).toLocaleString("th-TH")}</td>
+            <td class="text-right"><strong>${formatMoney(row.total_amount)}</strong></td>
+            <td class="text-center">${evidenceHtml}</td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="openAccountModal('${escapeHtml(row.id)}')">แก้ไข</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteAccount('${escapeHtml(row.id)}')">ลบ</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openAccountModal(id = "") {
+      const isEdit = Boolean(id);
+      document.getElementById("accountModalTitle").textContent = isEdit ? "แก้ไขรายการบัญชี" : "เพิ่มรายการบัญชีใหม่";
+      document.getElementById("accountForm").reset();
+      selectedFileBase64 = null;
+      document.getElementById("filePreviewBox").classList.remove("show");
+
+      // เติม dropdown ผู้จ่าย
+      const payerSel = document.getElementById("accPayer");
+      payerSel.innerHTML = appState.payers.length
+        ? appState.payers.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("")
+        : `<option value="">-- กรุณาเพิ่มผู้จ่ายในแท็บจัดการข้อมูล --</option>`;
+
+      if (isEdit) {
+        const row = appState.accounts.find(a => a.id === id);
+        if (!row) return;
+        document.getElementById("accId").value = row.id;
+        document.getElementById("accExistingEvidenceUrl").value = row.evidence_url || "";
+        document.getElementById("accDate").value = row.date || new Date().toISOString().slice(0, 10);
+        document.getElementById(row.type === "รับ" ? "accTypeIn" : "accTypeOut").checked = true;
+        refreshAccountCategoryDropdown(row.category);
+        payerSel.value = row.payer;
+        document.getElementById("accItem").value = row.item;
+        document.getElementById("accUnitPrice").value = row.unit_price;
+        document.getElementById("accQuantity").value = row.quantity;
+        document.getElementById("accTotal").value = row.total_amount;
+
+        if (row.evidence_url) {
+          document.getElementById("filePreviewBox").classList.add("show");
+          document.getElementById("filePreviewImg").style.display = "none";
+          document.getElementById("filePreviewName").textContent = "มีไฟล์หลักฐานเดิมอยู่แล้ว (เลือกใหม่เพื่อแทนที่)";
+        }
+      } else {
+        document.getElementById("accId").value = "";
+        document.getElementById("accExistingEvidenceUrl").value = "";
+        document.getElementById("accDate").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("accTypeOut").checked = true;
+        document.getElementById("accQuantity").value = 1;
+        refreshAccountCategoryDropdown();
+      }
+
+      openModal("accountModal");
+    }
+
+    function refreshAccountCategoryDropdown(preselect = "") {
+      const type = document.querySelector('input[name="accType"]:checked').value;
+      const catSel = document.getElementById("accCategory");
+      const list = appState.categories.filter(c => c.type === type);
+      catSel.innerHTML = list.length
+        ? list.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("")
+        : `<option value="">-- ยังไม่มีหมวด${type} --</option>`;
+      if (preselect) catSel.value = preselect;
+    }
+
+    function calcTotalAmount() {
+      const price = parseFloat(document.getElementById("accUnitPrice").value) || 0;
+      const qty = parseFloat(document.getElementById("accQuantity").value) || 0;
+      document.getElementById("accTotal").value = (price * qty).toFixed(2);
+    }
+
+    function handleFilePreview(event) {
+      const file = event.target.files[0];
+      if (!file) {
+        selectedFileBase64 = null;
+        document.getElementById("filePreviewBox").classList.remove("show");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const base64 = dataUrl.split(",")[1];
+        selectedFileBase64 = {
+          fileName: file.name,
+          mimeType: file.type || "application/octet-stream",
+          base64: base64
+        };
+
+        const box = document.getElementById("filePreviewBox");
+        const img = document.getElementById("filePreviewImg");
+        const nameEl = document.getElementById("filePreviewName");
+        box.classList.add("show");
+        nameEl.textContent = file.name;
+        if (file.type.startsWith("image/")) {
+          img.src = dataUrl;
+          img.style.display = "block";
+        } else {
+          img.style.display = "none";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitAccountForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("accId").value;
+      const payload = {
+        id,
+        date: document.getElementById("accDate").value,
+        type: document.querySelector('input[name="accType"]:checked').value,
+        payer: document.getElementById("accPayer").value,
+        category: document.getElementById("accCategory").value,
+        item: document.getElementById("accItem").value.trim(),
+        unit_price: parseFloat(document.getElementById("accUnitPrice").value) || 0,
+        quantity: parseFloat(document.getElementById("accQuantity").value) || 0,
+        total_amount: parseFloat(document.getElementById("accTotal").value) || 0,
+        evidence_url: document.getElementById("accExistingEvidenceUrl").value,
+        evidence_file: selectedFileBase64
+      };
+
+      closeModal("accountModal");
+      showLoading(selectedFileBase64 ? "กำลังอัปโหลดหลักฐานและบันทึกข้อมูล..." : "กำลังบันทึกข้อมูลบัญชี...");
+
+      try {
+        await apiPost(id ? "updateAccount" : "addAccount", { data: payload });
+        showToast(id ? "แก้ไขรายการบัญชีสำเร็จ" : "เพิ่มรายการบัญชีสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("บันทึกไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function deleteAccount(id) {
+      if (!confirm("ยืนยันการลบรายการบัญชีนี้หรือไม่?")) return;
+      showLoading("กำลังลบรายการบัญชี...");
+      try {
+        await apiPost("deleteAccount", { id });
+        showToast("ลบรายการสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("ลบไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    /* ======================================================================
+       [7] TAB จัดการข้อมูล: หมวด (รับ/จ่าย) & ผู้จ่าย
+       ====================================================================== */
+    function renderCategoryTable() {
+      const filter = document.getElementById("manageCatTypeFilter").value;
+      const list = appState.categories.filter(c => !filter || c.type === filter);
+      const tbody = document.getElementById("categoryTableBody");
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">ยังไม่มีข้อมูลหมวด</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((cat, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><span class="badge ${cat.type === "รับ" ? "badge-income" : "badge-expense"}">${escapeHtml(cat.type)}</span></td>
+          <td><strong>${escapeHtml(cat.name)}</strong></td>
+          <td class="text-center" style="white-space:nowrap;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="openCategoryModal('${escapeHtml(cat.id)}')">แก้ไข</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteCategory('${escapeHtml(cat.id)}')">ลบ</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openCategoryModal(id = "") {
+      const isEdit = Boolean(id);
+      document.getElementById("categoryModalTitle").textContent = isEdit ? "แก้ไขหมวด" : "เพิ่มหมวดใหม่";
+      document.getElementById("catId").value = id;
+
+      if (isEdit) {
+        const cat = appState.categories.find(c => c.id === id);
+        if (!cat) return;
+        document.getElementById(cat.type === "รับ" ? "catTypeIn" : "catTypeOut").checked = true;
+        document.getElementById("catName").value = cat.name;
+      } else {
+        document.getElementById("catTypeOut").checked = true;
+        document.getElementById("catName").value = "";
+      }
+
+      openModal("categoryModal");
+    }
+
+    async function submitCategoryForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("catId").value;
+      const type = document.querySelector('input[name="catType"]:checked').value;
+      const name = document.getElementById("catName").value.trim();
+      closeModal("categoryModal");
+      showLoading("กำลังบันทึกหมวด...");
+      try {
+        await apiPost(id ? "updateCategory" : "addCategory", { data: { id, type, name } });
+        showToast(id ? "แก้ไขหมวดสำเร็จ" : "เพิ่มหมวดสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("บันทึกหมวดไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function deleteCategory(id) {
+      if (!confirm("ยืนยันการลบหมวดนี้หรือไม่?")) return;
+      showLoading("กำลังลบหมวด...");
+      try {
+        await apiPost("deleteCategory", { id });
+        showToast("ลบหมวดสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("ลบไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    function renderPayerTable() {
+      const tbody = document.getElementById("payerTableBody");
+      if (appState.payers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="empty-state">ยังไม่มีข้อมูลผู้จ่าย</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.payers.map((p, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td class="text-center" style="white-space:nowrap;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="openPayerModal('${escapeHtml(p.id)}')">แก้ไข</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" onclick="deletePayer('${escapeHtml(p.id)}')">ลบ</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openPayerModal(id = "") {
+      const isEdit = Boolean(id);
+      document.getElementById("payerModalTitle").textContent = isEdit ? "แก้ไขข้อมูลผู้จ่าย" : "เพิ่มผู้จ่ายใหม่";
+      document.getElementById("payerId").value = id;
+
+      if (isEdit) {
+        const p = appState.payers.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("payerName").value = p.name;
+      } else {
+        document.getElementById("payerName").value = "";
+      }
+      openModal("payerModal");
+    }
+
+    async function submitPayerForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("payerId").value;
+      const name = document.getElementById("payerName").value.trim();
+      closeModal("payerModal");
+      showLoading("กำลังบันทึกข้อมูลผู้จ่าย...");
+      try {
+        await apiPost(id ? "updatePayer" : "addPayer", { data: { id, name } });
+        showToast(id ? "แก้ไขผู้จ่ายสำเร็จ" : "เพิ่มผู้จ่ายสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("บันทึกไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function deletePayer(id) {
+      if (!confirm("ยืนยันการลบผู้จ่ายนี้หรือไม่?")) return;
+      showLoading("กำลังลบข้อมูลผู้จ่าย...");
+      try {
+        await apiPost("deletePayer", { id });
+        showToast("ลบผู้จ่ายสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("ลบไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    /* ======================================================================
+       [8] TAB สรุปบัญชี
+       ====================================================================== */
+    function renderSummary() {
+      const month = document.getElementById("summaryMonth").value;
+      const rows = appState.accounts.filter(r => !month || (r.date || "").startsWith(month));
+
+      let totalIn = 0;
+      let totalOut = 0;
+      const inByCat = {};
+      const outByCat = {};
+      const byPayer = {};
+
+      rows.forEach(r => {
+        const amt = Number(r.total_amount || 0);
+        const cat = r.category || "ไม่ระบุหมวด";
+        const payer = r.payer || "ไม่ระบุผู้จ่าย";
+
+        if (!byPayer[payer]) byPayer[payer] = { income: 0, expense: 0 };
+
+        if (r.type === "รับ") {
+          totalIn += amt;
+          inByCat[cat] = (inByCat[cat] || 0) + amt;
+          byPayer[payer].income += amt;
+        } else {
+          totalOut += amt;
+          outByCat[cat] = (outByCat[cat] || 0) + amt;
+          byPayer[payer].expense += amt;
+        }
+      });
+
+      const net = totalIn - totalOut;
+      document.getElementById("sumTotalIncome").textContent = `${formatMoney(totalIn)} ฿`;
+      document.getElementById("sumTotalExpense").textContent = `${formatMoney(totalOut)} ฿`;
+      document.getElementById("sumNetBalance").textContent = `${formatMoney(net)} ฿`;
+
+      renderProgressList("summaryIncomeByCat", inByCat, totalIn, "income");
+      renderProgressList("summaryExpenseByCat", outByCat, totalOut, "expense");
+
+      const payerEl = document.getElementById("summaryByPayer");
+      const payerKeys = Object.keys(byPayer);
+      if (payerKeys.length === 0) {
+        payerEl.innerHTML = `<div class="empty-state">ยังไม่มีข้อมูลสรุปตามผู้จ่าย</div>`;
+      } else {
+        payerEl.innerHTML = `
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>ผู้จ่าย / ผู้รับผิดชอบ</th>
+                  <th class="text-right">ยอดรายรับ</th>
+                  <th class="text-right">ยอดรายจ่าย</th>
+                  <th class="text-right">สุทธิ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${payerKeys.map(k => {
+                  const p = byPayer[k];
+                  const pNet = p.income - p.expense;
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(k)}</strong></td>
+                      <td class="text-right" style="color:var(--income); font-weight:600;">${formatMoney(p.income)}</td>
+                      <td class="text-right" style="color:var(--expense); font-weight:600;">${formatMoney(p.expense)}</td>
+                      <td class="text-right"><strong>${formatMoney(pNet)}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function renderProgressList(containerId, mapObj, total, variant) {
+      const container = document.getElementById(containerId);
+      const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="empty-state">ยังไม่มีรายการ</div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(([name, val]) => {
+        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+        return `
+          <div class="progress-item">
+            <div class="progress-head">
+              <span>${escapeHtml(name)}</span>
+              <span>${formatMoney(val)} ฿ (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${variant}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ======================================================================
+       [9] MODAL HELPERS & API SETTINGS
+       ====================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openApiModal() {
+      document.getElementById("apiUrlInput").value = getApiUrl();
+      openModal("apiModal");
+    }
+
+    function saveApiUrl() {
+      const val = document.getElementById("apiUrlInput").value.trim();
+      if (val && !val.startsWith("https://")) {
+        showToast("กรุณาระบุ URL ที่ขึ้นต้นด้วย https://", "error");
+        return;
+      }
+      if (val) localStorage.setItem(APP_CONFIG.LOCAL_STORAGE_API_KEY, val);
+      else localStorage.removeItem(APP_CONFIG.LOCAL_STORAGE_API_KEY);
+      closeModal("apiModal");
+      loadAllData();
+    }
+
+    function clearCustomApiUrl() {
+      localStorage.removeItem(APP_CONFIG.LOCAL_STORAGE_API_KEY);
+      document.getElementById("apiUrlInput").value = getApiUrl();
+      showToast("รีเซ็ต URL เรียบร้อย");
+    }
+
+    async function triggerRemoteSetup() {
+      if (isDemoMode()) {
+        showToast("กรุณาใส่ GAS Web App URL และบันทึกก่อน", "error");
+        return;
+      }
+      showLoading("กำลังสร้างและตรวจสอบโครงสร้าง Sheet...");
+      try {
+        const res = await apiGet("setup");
+        showToast(res.message || "สร้าง Sheet สำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showToast("สร้าง Sheet ไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    // ปิด modal เมื่อคลิกพื้นหลัง
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // เริ่มต้นโหลดข้อมูลเมื่อเปิดหน้าเว็บ
+    window.addEventListener("DOMContentLoaded", loadAllData);
+  </script>
+</body>
+</html>
