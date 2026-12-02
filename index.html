@@ -807,7 +807,6 @@
           <span class="status-dot" id="connectionDot"></span>
           <span id="connectionText">กำลังตรวจสอบ...</span>
         </span>
-        <button type="button" class="btn btn-soft btn-sm" onclick="openApiModal()">ตั้งค่า API</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="loadAllData()">รีเฟรช</button>
       </div>
     </header>
@@ -1161,36 +1160,6 @@
   </div>
 
   <!-- ====================================================================
-       MODAL: ตั้งค่า GAS API URL
-       ==================================================================== -->
-  <div class="modal-backdrop" id="apiModal">
-    <div class="modal-box" style="max-width:520px;">
-      <div class="modal-header">
-        <h3>⚙️ ตั้งค่าการเชื่อมต่อ Google Apps Script</h3>
-        <button type="button" class="close-btn" onclick="closeModal('apiModal')">✕</button>
-      </div>
-
-      <div class="form-group" style="margin-bottom:14px;">
-        <label class="form-label">Google Apps Script Web App URL</label>
-        <input type="url" id="apiUrlInput" class="input-control" placeholder="https://script.google.com/macros/s/.../exec" />
-        <small style="color:var(--text-muted);">
-          สามารถวาง URL ที่ Deploy จาก Code.gs ได้ที่นี่ หรือแก้ไขในตัวแปร <code>APP_CONFIG.API_URL</code> ในไฟล์ index.html โดยตรง
-        </small>
-      </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="triggerRemoteSetup()">🛠️ สั่งสร้าง/ตรวจสอบ Sheet อัตโนมัติ</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="clearCustomApiUrl()">รีเซ็ตเป็นค่าเริ่มต้น</button>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('apiModal')">ปิด</button>
-        <button type="button" class="btn btn-primary" onclick="saveApiUrl()">บันทึกและเชื่อมต่อ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ====================================================================
        POP-UP กำลังประมวลผล (LOADING MODAL)
        ==================================================================== -->
   <div class="loading-backdrop" id="loadingModal" aria-live="polite" aria-busy="true">
@@ -1242,10 +1211,9 @@
        ====================================================================== */
     const APP_CONFIG = {
       APP_NAME: "บัญชีตักบาตรพระหมื่นรูป",
-      // วาง URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้:
-      API_URL: "YOUR_GAS_WEB_APP_URL_HERE",
+      // วาง URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้ (ค่าเริ่มต้น 'XXXX'):
+      API_URL: "https://script.google.com/macros/s/AKfycbx7oH3lQfwfJ20Mpd6v4UjZk8y_mx1Kff1LplJlibE6_rS2dHh1pKKUI4q3IBhcDSJ-/exec",
       CURRENCY: "฿",
-      LOCAL_STORAGE_API_KEY: "takbat_gas_api_url",
       LOCAL_STORAGE_DEMO_KEY: "takbat_demo_data_v1"
     };
 
@@ -1262,9 +1230,8 @@
        [3] API HELPERS & LOADING MODAL
        ====================================================================== */
     function getApiUrl() {
-      const saved = localStorage.getItem(APP_CONFIG.LOCAL_STORAGE_API_KEY);
-      if (saved && saved.startsWith("http")) return saved;
-      if (APP_CONFIG.API_URL && APP_CONFIG.API_URL.startsWith("http")) return APP_CONFIG.API_URL;
+      const url = (APP_CONFIG.API_URL || "").trim();
+      if (url && url !== "XXXX" && url.startsWith("http")) return url;
       return "";
     }
 
@@ -1931,7 +1898,7 @@
     }
 
     /* ======================================================================
-       [9] MODAL HELPERS & API SETTINGS
+       [9] MODAL HELPERS
        ====================================================================== */
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -1939,45 +1906,6 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
-    }
-
-    function openApiModal() {
-      document.getElementById("apiUrlInput").value = getApiUrl();
-      openModal("apiModal");
-    }
-
-    function saveApiUrl() {
-      const val = document.getElementById("apiUrlInput").value.trim();
-      if (val && !val.startsWith("https://")) {
-        showToast("กรุณาระบุ URL ที่ขึ้นต้นด้วย https://", "error");
-        return;
-      }
-      if (val) localStorage.setItem(APP_CONFIG.LOCAL_STORAGE_API_KEY, val);
-      else localStorage.removeItem(APP_CONFIG.LOCAL_STORAGE_API_KEY);
-      closeModal("apiModal");
-      loadAllData();
-    }
-
-    function clearCustomApiUrl() {
-      localStorage.removeItem(APP_CONFIG.LOCAL_STORAGE_API_KEY);
-      document.getElementById("apiUrlInput").value = getApiUrl();
-      showToast("รีเซ็ต URL เรียบร้อย");
-    }
-
-    async function triggerRemoteSetup() {
-      if (isDemoMode()) {
-        showToast("กรุณาใส่ GAS Web App URL และบันทึกก่อน", "error");
-        return;
-      }
-      showLoading("กำลังสร้างและตรวจสอบโครงสร้าง Sheet...");
-      try {
-        const res = await apiGet("setup");
-        showToast(res.message || "สร้าง Sheet สำเร็จ");
-        await loadAllData();
-      } catch (err) {
-        hideLoading();
-        showToast("สร้าง Sheet ไม่สำเร็จ: " + err.message, "error");
-      }
     }
 
     // ปิด modal เมื่อคลิกพื้นหลัง
